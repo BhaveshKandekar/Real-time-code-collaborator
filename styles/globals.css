@@ -1,0 +1,16 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Optional: Custom scrollbar for dark theme */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-thumb {
+  background: #4b5563; /* Tailwind's gray-700 */
+  border-radius: 3px;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+}
