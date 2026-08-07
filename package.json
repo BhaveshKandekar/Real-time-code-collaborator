@@ -6,7 +6,9 @@
     "dev": "next dev --turbopack",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "dev:socket": "node socket-server/src/index.js",
+    "start:socket": "node socket-server/src/index.js"
   },
   "dependencies": {
     "@monaco-editor/react": "^4.7.0",

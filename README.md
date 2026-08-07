@@ -1,36 +1,91 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# CodeSync
 
-## Getting Started
+CodeSync is a real-time collaborative code editor built with Next.js, Socket.IO, MongoDB, Firebase Auth, and Monaco Editor. It lets users create or join coding rooms, collaborate live, chat in-room, and run code through a Piston execution service.
 
-First, run the development server:
+## Architecture
+
+- `pages/`: Next.js Pages Router views and API routes
+- `components/`: reusable UI sections and editor controls
+- `lib/`: shared utilities and runtime integrations such as Firebase, DB, auth, and socket helpers
+- `models/`: Mongoose schemas
+- `socket-server/`: standalone Express + Socket.IO realtime server
+- `styles/`: global Tailwind CSS styles
+- `docs/`: operational setup notes
+
+## Project Structure
+
+```text
+collab-editor/
+|-- docs/
+|-- components/
+|-- lib/
+|-- models/
+|-- pages/
+|-- public/
+|-- socket-server/
+|   `-- src/
+|-- styles/
+|-- next.config.ts
+|-- package.json
+`-- tsconfig.json
+```
+
+## Environment Variables
+
+Create `.env.local` in the project root with:
+
+```env
+MONGODB_URI=
+JWT_SECRET=
+NEXT_PUBLIC_SOCKET_URL=http://localhost:3001
+NEXT_PUBLIC_FIREBASE_API_KEY=
+NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=
+NEXT_PUBLIC_FIREBASE_PROJECT_ID=
+NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET=
+NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID=
+NEXT_PUBLIC_FIREBASE_APP_ID=
+GMAIL_USER=
+GMAIL_PASS=
+PISTON_URL=http://localhost:2000/api/v2/piston
+```
+
+Create `socket-server/.env` with:
+
+```env
+MONGODB_URI=
+PISTON_URL=http://localhost:2000/api/v2/piston
+PORT=3001
+```
+
+## Local Development
+
+Install dependencies:
+
+```bash
+npm install
+cd socket-server && npm install
+```
+
+Start the frontend:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Start the realtime server in a second terminal:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run dev:socket
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The app runs at `http://localhost:3000` and the socket server runs at `http://localhost:3001`.
 
-## Learn More
+## Code Execution
 
-To learn more about Next.js, take a look at the following resources:
+Piston setup is documented in [docs/PISTON_SETUP.md](./docs/PISTON_SETUP.md).
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Notes
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- The frontend currently uses Google sign-in via Firebase and also includes separate email/password API routes.
+- The collaborative room state is managed in memory on the socket server.
+- The repository should not commit local env files, build output, or service runtime data.
