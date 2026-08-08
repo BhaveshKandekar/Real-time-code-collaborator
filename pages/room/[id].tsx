@@ -47,7 +47,7 @@ export default function RoomPage() {
   useEffect(() => {
     if (!isClient || typeof roomId !== 'string' || userName === null) return;
 
-    const socket = io('http://localhost:3001');
+    const socket = io('https://code-collaborator-eudk.onrender.com');
     socketRef.current = socket;
 
     socket.emit('join-room', roomId, userName);
