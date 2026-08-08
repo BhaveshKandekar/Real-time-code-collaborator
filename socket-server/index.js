@@ -114,5 +114,5 @@ app.post('/run', async (req, res) => {
 --------------------------------*/
 const PORT = process.env.PORT || 3001;
 server.listen(PORT, () => {
-  console.log(`🚀 WebSocket server running on http://localhost:${PORT}`);
+ console.log(`🚀 WebSocket server running on port ${PORT}`);
 });
